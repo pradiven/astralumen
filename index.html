@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstraLumen — Cosmic Insights & Birth Charts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png">
+</head>
+<body>
+  <div class="stars"></div>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="AstraLumen" class="logo-img">
+      <span>AstraLumen</span>
+    </div>
+    <nav>
+      <a href="#portal">Your Reading</a>
+      <a href="#horoscope">Daily Horoscope</a>
+      <a href="#chart">Birth Chart</a>
+      <a href="#events">Sky Events</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Illuminate Your Path</h1>
+      <p>Precision astrology, daily guidance, and natal charts calculated from the Swiss Ephemeris. Your cosmic data stays private.</p>
+      <div class="hero-cta">
+        <a href="#horoscope" class="btn primary">Today's Horoscope</a>
+        <a href="#chart" class="btn secondary">Generate Chart</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="portal" class="section">
+    <h2>Your Personal Reading</h2>
+    <p class="subtitle">Enter the name and date of birth exactly as given to your astrologer to receive the reading prepared for you.</p>
+    <form id="portal-form" class="chart-form">
+      <div class="form-row">
+        <label>Full Name
+          <input type="text" id="portal-name" placeholder="Enter your full name" required>
+        </label>
+        <label>Date of Birth
+          <input type="date" id="portal-dob" required>
+        </label>
+      </div>
+      <button type="submit" class="btn primary">Access My Reading</button>
+    </form>
+    <div id="portal-result" class="chart-result" style="margin-top:1.5rem;">
+      <div class="placeholder">Your personalized reading will appear here.</div>
+    </div>
+  </section>
+
+  <section id="horoscope" class="section">
+    <h2>Daily Horoscope</h2>
+    <p class="subtitle">Select your Sun sign for today's cosmic weather.</p>
+    <div class="sign-grid" id="sign-grid"></div>
+    <div class="horoscope-result" id="horoscope-result">
+      <div class="placeholder">Choose a sign above to reveal today's reading.</div>
+    </div>
+  </section>
+
+  <section id="chart" class="section">
+    <h2>Natal Birth Chart</h2>
+    <p class="subtitle">Enter your birth details. Calculations powered by Swiss Ephemeris via CosmyDay. Data never leaves your browser except for the API call.</p>
+    <form id="chart-form" class="chart-form">
+      <div class="form-row">
+        <label>Name (optional)
+          <input type="text" id="name" placeholder="Your name">
+        </label>
+        <label>Birth Date
+          <input type="date" id="birth-date" required>
+        </label>
+        <label>Birth Time
+          <input type="time" id="birth-time" required>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Birth Place
+          <input type="text" id="place" placeholder="City, Country e.g. Perth, Australia" required>
+          <div id="place-suggestions" class="suggestions"></div>
+        </label>
+      </div>
+      <button type="submit" class="btn primary">Calculate Chart</button>
+    </form>
+    <div id="chart-result" class="chart-result"></div>
+  </section>
+
+  <section id="events" class="section">
+    <h2>Upcoming Sky Events</h2>
+    <p class="subtitle">Notable planetary movements, lunations, and retrogrades.</p>
+    <div id="events-list" class="events-list"></div>
+  </section>
+
+  <section id="signs" class="section">
+    <h2>The Twelve Signs</h2>
+    <div class="signs-overview" id="signs-overview"></div>
+  </section>
+
+  <footer>
+    <p>AstraLumen — Powered by <a href="https://cosmyday.com" target="_blank" rel="noopener">CosmyDay</a> Swiss Ephemeris data. For entertainment and self-reflection.</p>
+    <p>&copy; 2026 AstraLumen. Built for cosmic explorers.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
