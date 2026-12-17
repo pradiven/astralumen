@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstraLumen Admin — Super Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png">
+  <style>
+    .admin-container { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+    .admin-header { text-align: center; margin-bottom: 2rem; }
+    .admin-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; }
+    .login-box, .dashboard { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; backdrop-filter: blur(10px); }
+    .client-list { margin-top: 2rem; }
+    .client-item { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+    .client-item .info strong { color: var(--accent); }
+    .actions button { margin-left: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+    textarea { width: 100%; min-height: 280px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; color: var(--ink); font-family: inherit; font-size: 1rem; line-height: 1.6; resize: vertical; }
+    .status-published { color: #4ade80; }
+    .status-draft { color: #fbbf24; }
+    .form-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="AstraLumen" class="logo-img">
+      <span>AstraLumen Admin</span>
+    </div>
+    <nav>
+      <a href="index.html">← Public Site</a>
+      <a href="#" id="logout-link" style="display:none;">Logout</a>
+    </nav>
+  </header>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>Super Portal</h1>
+      <p class="subtitle">Enter the readings you have meditated on. Clients will see them when they enter their name and date of birth.</p>
+    </div>
+
+    <!-- Login -->
+    <div id="login-box" class="login-box">
+      <h2 style="text-align:center; margin-bottom:1.5rem;">Admin Access</h2>
+      <form id="login-form">
+        <label>Password
+          <input type="password" id="admin-password" placeholder="Enter admin password" required>
+        </label>
+        <button type="submit" class="btn primary" style="margin-top:1rem; width:100%;">Enter Portal</button>
+      </form>
+      <p style="text-align:center; margin-top:1rem; color:var(--muted); font-size:0.85rem;">Default password: <strong>astralumen2026</strong> (change it in the code later)</p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h2 style="margin:0;">Client Readings</h2>
+        <button id="new-client-btn" class="btn primary">+ New Reading</button>
+      </div>
+
+      <div id="client-form" style="display:none; margin-bottom:2rem; padding:1.5rem; background:rgba(0,0,0,0.2); border-radius:12px;">
+        <h3 id="form-title">New Reading</h3>
+        <form id="reading-form">
+          <input type="hidden" id="edit-id">
+          <div class="form-row">
+            <label>Full Name
+              <input type="text" id="client-name" required placeholder="Exact name client will enter">
+            </label>
+            <label>Date of Birth
+              <input type="date" id="client-dob" required>
+            </label>
+          </div>
+          <label style="margin-top:1rem;">Your Reading / Narrative
+            <textarea id="client-reading" placeholder="Write the full reading you have meditated on for this person. This is what they will see."></textarea>
+          </label>
+          <label style="margin-top:1rem; display:flex; align-items:center; gap:0.5rem;">
+            <input type="checkbox" id="client-published" checked style="width:auto;">
+            Publish (client can see this reading)
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save Reading</button>
+            <button type="button" id="cancel-form" class="btn secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="client-list" class="client-list">
+        <!-- Clients rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
